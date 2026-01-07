@@ -1,0 +1,150 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at bottom, #0b0033, #000);
+  color: white;
+  overflow: hidden;
+}
+
+/* ESTRELAS */
+body::before {pointer-events: none;
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, white, transparent),
+    radial-gradient(1px 1px at 80% 30%, white, transparent),
+    radial-gradient(1px 1px at 40% 70%, white, transparent),
+    radial-gradient(1px 1px at 70% 80%, white, transparent),
+    radial-gradient(1px 1px at 20% 90%, white, transparent);
+  background-size: 200px 200px;
+  opacity: 0.6;
+  animation: estrelas 60s linear infinite;
+  z-index: 0;
+}
+
+@keyframes estrelas {
+  from { transform: translateY(0); }
+  to { transform: translateY(-300px); }
+}
+
+/* TELAS */
+.screen {
+  position: fixed;
+  inset: 0;
+
+  display: none;
+  z-index: 10;
+
+  padding: 24px;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  pointer-events: auto;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* TÍTULOS */
+h1 {
+  font-size: clamp(22px, 6vw, 34px);
+  margin-bottom: 20px;
+}
+
+.nome {
+  text-shadow: 0 0 15px #ff9df5;
+}
+
+/* PRESENTE */
+.presente {
+  width: 110px;
+  height: 110px;
+  margin: 20px 0;
+  background: linear-gradient(45deg, #ff4ecd, #7f5cff);
+  border-radius: 16px;
+  font-size: 50px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+  animation: flutuar 3s ease-in-out infinite;
+  box-shadow: 0 0 25px rgba(255, 78, 205, 0.7);
+}
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.hint {
+  opacity: 0.8;
+  font-size: 14px;
+}
+
+/* GALÁXIA */
+.galaxy {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 3px solid #8affff;
+  box-shadow: 0 0 40px #8affff;
+  animation: girar 8s linear infinite;
+  margin-bottom: 24px;
+}
+
+@keyframes girar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* TEXTO */
+.texto-romantico {
+  max-width: 600px;
+}
+
+.texto-romantico span {
+  display: block;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.8s ease;
+  font-size: clamp(15px, 4.5vw, 17px);
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+.texto-romantico span.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.assinatura {
+  margin-top: 20px;
+  opacity: 0.9;
+}
+
+/* BURACO NEGRO */
+.blackhole {
+  animation: blackhole 1.8s ease-in forwards;
+}
+
+@keyframes blackhole {
+  to {
+    transform: scale(0) rotate(720deg);
+    opacity: 0;
+  }
+}
